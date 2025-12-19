@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Welcome from "../components/Welcome.astro";
+import { API_ENDPOINTS } from "../constants";
+import Layout from "../layouts/Layout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const response = await fetch(API_ENDPOINTS.USERS.ME, {
+	method: "GET",
+	credentials: "include", // telling to the browser that have to save the httpOnly cookie from the back
+	headers: {
+		"Content-Type": "application/json",
+	},
+});
+
+if (response.ok) {
+	const data = await response.json();
+	console.log(data);
+} else {
+	console.log(response);
+	console.error("failed");
+}
 ---
 
 <Layout>
 	<Welcome />
-</Layout>
+</Layout>;
+
